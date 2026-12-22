@@ -245,6 +245,7 @@ body { -webkit-font-smoothing: antialiased; }
     <h2>Cómo se calcula</h2>
     <ul>
       <li>Portafolio modelo: cada compra es de $100. Las ideas se pueden recomprar y vender en parte o por completo.</li>
+      <li>Reinversión: cuando el dinero de una venta se usa para comprar otras ideas, esas compras no suman al total invertido del portafolio. Sí cuentan como invertido dentro de cada idea, por eso la suma por idea puede ser mayor que el total.</li>
       <li>Retorno de cada idea = (valor actual + lo cobrado en ventas − lo invertido) / lo invertido. Una idea vendida, como AMD, queda con el precio de venta, no con el precio de hoy.</li>
       <li>Retorno de las ideas: (lo que valen hoy las ideas que no se han vendido + lo cobrado en las ventas − lo invertido) / lo invertido.</li>
       <li>S&amp;P 500 y QQQ: se compran $100 de SPY y $100 de QQQ el primer día hábil de cada semana, desde el día de la primera idea. Rentabilidad = (valor de hoy − lo invertido) / lo invertido, sin dividendos.</li>
@@ -321,7 +322,8 @@ dash.calc('curve', {
       const qty = buy ? num(t.usd) / px : num(t.fraction) != null ? sh[t.ticker] * num(t.fraction) : num(t.usd) / px;
       const cash = qty * px;
       sh[t.ticker] = (sh[t.ticker] || 0) + (buy ? qty : -qty);
-      if (buy) invested += cash; else realized += cash;
+      // Compras con funding=venta se pagan con lo ya cobrado, no son dinero nuevo
+      if (!buy) realized += cash; else if (t.funding === 'venta') realized -= cash; else invested += cash;
     }
     const d = new Date(p.date + 'T00:00:00Z');
     const monday = new Date(d - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);

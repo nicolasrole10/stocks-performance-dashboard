@@ -19,12 +19,13 @@ Columnas:
 | fraction | en ventas: parte de la posición que vendes (1 = todo, 0.5 = mitad) | 1 |
 | date_basis | `dada` o `estimada` | dada |
 | note | nota opcional (sin comas) | Recompra post earnings |
+| funding | `venta` si la compra se paga con dinero de una venta anterior (vacío si es dinero nuevo) | venta |
 
 Ejemplos:
 
 ```
-t22,2026-10-20,TSLA,buy,250,100,,dada,Nueva idea
-t23,2026-10-22,NU,sell,16,,0.5,dada,Vendí la mitad
+t22,2026-10-20,TSLA,buy,250,100,,dada,Nueva idea,
+t23,2026-10-22,NU,sell,16,,0.5,dada,Vendí la mitad,
 ```
 
 Para quitar una operación, borra su fila.
