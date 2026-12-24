@@ -354,7 +354,7 @@ dash.calc('positions', {
   const last = [...prices].sort((a, b) => (a.date < b.date ? -1 : 1)).pop();
   const ts = [...trades].sort((a, b) => (a.date + a.id < b.date + b.id ? -1 : 1));
   const days = [...prices].sort((a, b) => (a.date < b.date ? -1 : 1));
-  const close = (d, k) => num(days.find((p) => p.date >= d)[k]);
+  const close = (d, k) => num((days.find((p) => p.date >= d) || days[days.length - 1])[k]);
   const by = {};
   for (const t of ts) {
     const a = (by[t.ticker] ||= {ticker: t.ticker, invested: 0, shares: 0, cost: 0, realized: 0, bought: 0, sold: 0, last_sell: null, first_date: t.date, first_basis: t.date_basis, trades: 0});
